@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo de Emagrecimento — Transforme Seu Corpo em 30 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --green: #1a6b3a;
+    --green-mid: #228b4a;
+    --green-bright: #2dbe65;
+    --green-light: #e6f7ed;
+    --cream: #fdf8f0;
+    --orange: #e85d04;
+    --orange-light: #ff7c2a;
+    --dark: #0f1c13;
+    --text: #1e2d22;
+    --muted: #5a7060;
+    --white: #ffffff;
+    --gold: #d4a017;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  .announce-bar {
+    background: var(--green); color: white; text-align: center;
+    padding: 10px 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.03em;
+  }
+  .announce-bar span { color: var(--green-bright); font-weight: 800; }
+
+  /* HERO */
+  .hero { background: var(--dark); position: relative; overflow: hidden; padding: 80px 20px 60px; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,107,58,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 820px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(45,190,101,0.12); border: 1px solid rgba(45,190,101,0.3);
+    border-radius: 100px; padding: 6px 18px; color: var(--green-bright);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px; animation: fadeDown 0.7s ease both;
+  }
+  .dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green-bright); animation: pulse 2s infinite; display: inline-block; }
+  .hero-title {
+    font-family: 'Fraunces', serif; font-size: clamp(42px, 7vw, 80px); font-weight: 900;
+    color: white; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 12px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+  .hero-title em { color: var(--green-bright); font-style: italic; }
+  .hero-sub {
+    font-family: 'Fraunces', serif; font-size: clamp(18px, 3vw, 28px); font-weight: 300;
+    font-style: italic; color: rgba(255,255,255,0.55); margin-bottom: 50px;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+  .hero-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; animation: fadeDown 0.7s 0.3s ease both; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 900; color: var(--green-bright); display: block; line-height: 1; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.45); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* VSL */
+  .vsl-section { background: var(--dark); padding: 0 20px 80px; }
+  .vsl-wrapper { max-width: 780px; margin: 0 auto; animation: fadeUp 0.7s 0.4s ease both; }
+  .vsl-frame {
+    background: #000; border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(45,190,101,0.25);
+    box-shadow: 0 0 60px rgba(45,190,101,0.15), 0 40px 80px rgba(0,0,0,0.6);
+    position: relative; aspect-ratio: 16/9;
+  }
+  .vsl-thumb {
+    width: 100%; height: 100%; cursor: pointer; position: relative;
+    background: linear-gradient(135deg, #0d2b18 0%, #1a5c32 60%, #0a2010 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .vsl-glow {
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,190,101,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: breathe 3s ease-in-out infinite;
+  }
+  .play-btn {
+    width: 88px; height: 88px; background: var(--green-bright); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;
+    box-shadow: 0 0 0 18px rgba(45,190,101,0.15), 0 0 0 36px rgba(45,190,101,0.06);
+    animation: playPulse 2.5s ease-in-out infinite; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.1); }
+  .play-btn svg { width: 30px; height: 30px; margin-left: 4px; }
+  .vsl-caption { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; z-index: 2; }
+  .vsl-eyebrow { font-size: 11px; color: var(--green-bright); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+  .vsl-headline { font-family: 'Fraunces', serif; font-size: clamp(17px, 2.8vw, 26px); color: white; font-weight: 700; }
+  .vsl-duration { position: absolute; top: 14px; right: 14px; z-index: 3; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 4px 10px; font-size: 12px; color: rgba(255,255,255,0.65); }
+  .vsl-note { text-align: center; margin-top: 18px; font-size: 13px; color: rgba(255,255,255,0.35); font-style: italic; }
+  .vsl-note strong { color: var(--green-bright); font-style: normal; }
+
+  /* VSL SCRIPT */
+  .vsl-script { max-width: 780px; margin: 56px auto 0; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 40px; }
+  .script-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .script-title::after { content: ''; flex: 1; height: 1px; background: rgba(45,190,101,0.2); }
+  .script-row { display: flex; gap: 16px; margin-bottom: 22px; }
+  .s-time { font-size: 11px; color: var(--green-bright); font-weight: 700; min-width: 52px; padding-top: 3px; font-family: monospace; opacity: 0.8; }
+  .s-body { flex: 1; }
+  .s-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+  .t-hook { background: rgba(232,93,4,0.2); color: #ff9052; }
+  .t-prob { background: rgba(200,50,50,0.18); color: #ff8080; }
+  .t-sol { background: rgba(45,190,101,0.2); color: var(--green-bright); }
+  .t-proof { background: rgba(212,160,23,0.15); color: var(--gold); }
+  .t-offer { background: rgba(45,190,101,0.3); color: #5dffa0; }
+  .s-text { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.65; }
+  .s-text em { color: white; font-style: normal; font-weight: 600; }
+
+  /* PROBLEM */
+  .problem-section { padding: 100px 20px; background: var(--cream); }
+  .sec-inner { max-width: 920px; margin: 0 auto; }
+  .sec-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; display: block; }
+  .sec-title { font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 900; line-height: 1.1; color: var(--dark); margin-bottom: 18px; }
+  .sec-title em { color: var(--orange); font-style: italic; }
+  .sec-subtitle { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 580px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 56px; }
+  .pcard { background: white; border-radius: 16px; padding: 28px; border: 1.5px solid #e4ebe5; transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
+  .pcard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--orange), var(--orange-light)); }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .p-icon { font-size: 30px; margin-bottom: 14px; }
+  .pcard h3 { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .pcard p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* SOLUTION */
+  .solution-section { background: var(--dark); padding: 100px 20px; position: relative; overflow: hidden; }
+  .solution-section::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(45,190,101,0.08) 0%, transparent 60%); pointer-events: none; }
+  .solution-section .sec-title { color: white; }
+  .solution-section .sec-label { color: var(--green-bright); }
+  .solution-section .sec-subtitle { color: rgba(255,255,255,0.55); }
+  .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 70px; }
+  @media (max-width: 768px) { .showcase { grid-template-columns: 1fr; } }
+  .book-cover {
+    width: 100%; max-width: 320px; margin: 0 auto; display: block;
+    background: linear-gradient(145deg, #1a6b3a, #0d3d1f);
+    border-radius: 6px 14px 14px 6px; aspect-ratio: 3/4;
+    position: relative;
+    box-shadow: -8px 12px 40px rgba(0,0,0,0.55), -2px 4px 10px rgba(0,0,0,0.3), inset 4px 0 8px rgba(255,255,255,0.04);
+    transform: rotateY(-8deg) rotateX(2deg); transition: transform 0.4s; overflow: hidden; cursor: pointer;
+  }
+  .book-cover:hover { transform: rotateY(-2deg) rotateX(0deg); }
+  .book-cover::before { content: ''; position: absolute; top: 0; left: 0; width: 8px; bottom: 0; background: linear-gradient(90deg, #091f0f, #155228); border-radius: 6px 0 0 6px; }
+  .book-inner { padding: 36px 28px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
+  .book-badge { display: inline-block; background: rgba(45,190,101,0.25); border: 1px solid rgba(45,190,101,0.4); border-radius: 4px; padding: 3px 10px; font-size: 10px; font-weight: 700; color: var(--green-bright); letter-spacing: 0.1em; text-transform: uppercase; width: fit-content; }
+  .book-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; color: white; line-height: 1.1; }
+  .book-title em { color: var(--green-bright); font-style: italic; }
+  .book-sub { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+  .book-leaf { position: absolute; right: -16px; bottom: -16px; font-size: 110px; opacity: 0.05; transform: rotate(-20deg); line-height: 1; pointer-events: none; }
+  .book-shine { position: absolute; top: 0; left: 8px; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%); border-radius: 0 14px 14px 0; pointer-events: none; }
+  .feat-list { list-style: none; }
+  .feat-list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .feat-list li:last-child { border-bottom: none; }
+  .f-icon { width: 38px; height: 38px; min-width: 38px; background: rgba(45,190,101,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .f-info h4 { font-weight: 600; color: white; font-size: 14px; margin-bottom: 3px; }
+  .f-info p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* CHAPTERS */
+  .chapters-section { padding: 100px 20px; background: white; }
+  .ch-header { text-align: center; margin-bottom: 56px; }
+  .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; max-width: 1000px; margin: 0 auto; }
+  .ch-card { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 12px; border: 1.5px solid #e4ebe5; transition: all 0.2s; cursor: default; }
+  .ch-card:hover { border-color: var(--green); background: var(--green-light); transform: translateX(4px); }
+  .ch-num { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; color: var(--green); opacity: 0.25; line-height: 1; min-width: 34px; }
+  .ch-info h4 { font-weight: 600; color: var(--dark); font-size: 14px; margin-bottom: 2px; }
+  .ch-info p { font-size: 12px; color: var(--muted); }
+
+  /* TESTIMONIALS */
+  .testi-section { padding: 100px 20px; background: linear-gradient(180deg, var(--cream) 0%, #e4f0e8 100%); }
+  .t-header { text-align: center; margin-bottom: 64px; }
+  .t-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; max-width: 1000px; margin: 0 auto; }
+  .t-card { background: white; border-radius: 20px; padding: 30px; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1.5px solid rgba(26,107,58,0.07); }
+  .t-card.featured { background: var(--green); }
+  .t-stars { color: var(--gold); font-size: 15px; margin-bottom: 14px; letter-spacing: 2px; }
+  .t-text { font-size: 15px; line-height: 1.7; color: var(--text); margin-bottom: 22px; font-style: italic; }
+  .t-card.featured .t-text { color: rgba(255,255,255,0.88); }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-av { width: 44px; height: 44px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--green); font-family: 'Fraunces', serif; border: 2px solid rgba(45,190,101,0.25); }
+  .t-card.featured .t-av { background: rgba(255,255,255,0.15); color: white; }
+  .t-name { font-weight: 700; font-size: 14px; color: var(--dark); }
+  .t-card.featured .t-name { color: white; }
+  .t-meta { font-size: 12px; color: var(--muted); }
+  .t-card.featured .t-meta { color: rgba(255,255,255,0.55); }
+  .t-result { position: absolute; top: -11px; right: 18px; background: var(--orange); color: white; font-size: 12px; font-weight: 800; padding: 3px 12px; border-radius: 100px; }
+  .t-card.featured .t-result { background: var(--green-bright); color: var(--dark); }
+
+  /* OFFER */
+  .offer-section { padding: 100px 20px; background: var(--dark); position: relative; overflow: hidden; }
+  .offer-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 30% 50%, rgba(45,190,101,0.07) 0%, transparent 60%); pointer-events: none; }
+  .offer-box { max-width: 660px; margin: 0 auto; background: rgba(255,255,255,0.03); border: 1.5px solid rgba(45,190,101,0.22); border-radius: 28px; padding: 56px 48px; text-align: center; position: relative; }
+  @media (max-width: 600px) { .offer-box { padding: 36px 20px; } }
+  .offer-box::before { content: 'OFERTA ESPECIAL'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--orange); color: white; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; padding: 5px 20px; border-radius: 100px; white-space: nowrap; }
+  .offer-title { font-family: 'Fraunces', serif; font-size: clamp(28px, 5vw, 48px); font-weight: 900; color: white; margin-bottom: 8px; line-height: 1.1; }
+  .offer-sub { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 36px; }
+  .price-old { font-size: 17px; color: rgba(255,255,255,0.28); text-decoration: line-through; margin-bottom: 4px; }
+  .price-new { font-family: 'Fraunces', serif; font-size: 80px; font-weight: 900; color: var(--green-bright); line-height: 1; }
+  .price-prefix { font-size: 26px; vertical-align: top; margin-top: 16px; display: inline-block; }
+  .price-note { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 6px; margin-bottom: 36px; }
+  .bonuses { margin: 0 0 32px; text-align: left; }
+  .bon-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green-bright); margin-bottom: 14px; }
+  .bon-item { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .bon-check { color: var(--green-bright); font-size: 17px; }
+  .bon-text { font-size: 14px; color: rgba(255,255,255,0.72); flex: 1; }
+  .bon-val { font-size: 12px; color: rgba(255,255,255,0.25); text-decoration: line-through; }
+  .cta-btn {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, var(--green-bright) 0%, #25a555 100%);
+    color: var(--dark); font-weight: 800; font-size: 17px;
+    padding: 22px 40px; border-radius: 14px; text-decoration: none; text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(45,190,101,0.35); margin-bottom: 14px;
+    position: relative; overflow: hidden; cursor: pointer; border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cta-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); animation: shimmer 3s infinite; }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(45,190,101,0.45); }
+  .cta-note { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .cta-note span { color: rgba(255,255,255,0.55); }
+  .guarantee { margin-top: 36px; padding: 22px; background: rgba(255,255,255,0.03); border-radius: 14px; border: 1px dashed rgba(255,255,255,0.1); display: flex; gap: 14px; align-items: center; text-align: left; }
+  .g-icon { font-size: 38px; }
+  .g-text h4 { font-weight: 700; color: white; margin-bottom: 4px; }
+  .g-text p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* FAQ */
+  .faq-section { padding: 100px 20px; background: var(--cream); }
+  .faq-inner { max-width: 700px; margin: 0 auto; }
+  .faq-hdr { text-align: center; margin-bottom: 56px; }
+  .faq-item { border-bottom: 1.5px solid #dce8de; }
+  .faq-q { padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 600; font-size: 16px; color: var(--dark); transition: color 0.2s; user-select: none; }
+  .faq-q:hover, .faq-q.open { color: var(--green); }
+  .faq-arr { font-size: 20px; transition: transform 0.3s; min-width: 20px; color: var(--green); }
+  .faq-q.open .faq-arr { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s; font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .faq-a.open { max-height: 300px; padding-bottom: 20px; }
+
+  /* FOOTER CTA */
+  .footer-cta { background: var(--green); padding: 80px 20px; text-align: center; position: relative; overflow: hidden; }
+  .footer-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 70%); pointer-events: none; }
+  .fc-inner { position: relative; z-index: 2; max-width: 580px; margin: 0 auto; }
+  .fc-inner h2 { font-family: 'Fraunces', serif; font-size: clamp(30px, 5vw, 52px); font-weight: 900; color: white; margin-bottom: 14px; line-height: 1.1; }
+  .fc-inner p { font-size: 16px; color: rgba(255,255,255,0.72); margin-bottom: 36px; }
+  .cta-white { display: inline-block; background: white; color: var(--green); font-weight: 800; font-size: 16px; padding: 18px 48px; border-radius: 14px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.18); font-family: 'DM Sans', sans-serif; }
+  .cta-white:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.22); }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 36px 20px; text-align: center; color: rgba(255,255,255,0.25); font-size: 13px; }
+  footer a { color: rgba(255,255,255,0.35); }
+
+  /* STICKY */
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; background: var(--dark); border-top: 1px solid rgba(45,190,101,0.18); padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 24px; transform: translateY(100%); transition: transform 0.4s; }
+  .sticky.show { transform: translateY(0); }
+  .sticky-txt { color: rgba(255,255,255,0.65); font-size: 14px; }
+  @media (max-width: 550px) { .sticky-txt { display: none; } }
+  .sticky-btn { background: var(--green-bright); color: var(--dark); font-weight: 800; font-size: 15px; padding: 13px 30px; border-radius: 10px; text-decoration: none; white-space: nowrap; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: transform 0.15s; }
+  .sticky-btn:hover { transform: scale(1.03); }
+
+  /* UTILS */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.vis { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.2); } }
+  @keyframes playPulse { 0%,100% { box-shadow: 0 0 0 18px rgba(45,190,101,0.15), 0 0 0 36px rgba(45,190,101,0.06); } 50% { box-shadow: 0 0 0 26px rgba(45,190,101,0.12), 0 0 0 50px rgba(45,190,101,0.04); } }
+  @keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+</style>
+</head>
+<body>
+
+<div class="announce-bar">
+  🔥 Oferta relâmpago — <span>78% OFF</span> somente hoje &nbsp;·&nbsp; Acesso imediato após o pagamento
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot-pulse"></span> Método Comprovado 2024</div>
+    <h1 class="hero-title">Elimine até <em>12kg</em><br>em 30 dias</h1>
+    <p class="hero-sub">sem dietas impossíveis, sem passar fome, sem academia</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">47.000+</span><span class="stat-label">Transformados</span></div>
+      <div class="stat"><span class="stat-num">20</span><span class="stat-label">Capítulos</span></div>
+      <div class="stat"><span class="stat-num">30</span><span class="stat-label">Dias de Plano</span></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Avaliação</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VSL -->
+<section class="vsl-section">
+  <div class="vsl-wrapper">
+    <div class="vsl-frame">
+      <div class="vsl-thumb" onclick="this.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;color:rgba(255,255,255,0.4);flex-direction:column;gap:12px\'><div style=\'font-size:50px\'>▶</div><p style=\'font-size:13px\'>Incorpore aqui o embed do seu vídeo</p></div>'">
+        <div class="vsl-glow"></div>
+        <span class="vsl-duration">⏱ 12:47</span>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="vsl-caption">
+          <p class="vsl-eyebrow">Assista antes de sair desta página</p>
+          <p class="vsl-headline">A verdade que ninguém te conta sobre emagrecimento</p>
+        </div>
+      </div>
+    </div>
+    <p class="vsl-note">⬆ Assista o vídeo completo — descubra <strong>por que você não consegue emagrecer</strong></p>
+  </div>
+
+  <!-- ROTEIRO VSL -->
+  <div class="vsl-script reveal">
+    <div class="script-title">📋 Roteiro VSL — Estrutura Completa</div>
+
+    <div class="script-row">
+      <span class="s-time">00:00</span>
+      <div class="s-body">
+        <span class="s-tag t-hook">Gancho</span>
+        <p class="s-text">E se eu te dissesse que o motivo pelo qual você <em>não consegue emagrecer</em> não é falta de força de vontade? Hoje eu vou te mostrar o que a indústria das dietas esconde de você há anos.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">01:20</span>
+      <div class="s-body">
+        <span class="s-tag t-prob">Problema</span>
+        <p class="s-text">Você já tentou dieta, malhou, tomou shake... e em 2 meses estava no mesmo peso ou <em>ainda mais pesado</em>? Isso acontece com 92% das pessoas. Não é culpa sua — é culpa do método errado.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">03:40</span>
+      <div class="s-body">
+        <span class="s-tag t-prob">Agitação</span>
+        <p class="s-text">Cada kg que você não perde hoje é mais um risco de diabetes, pressão alta e problemas no coração. Sem falar na <em>autoestima destruída</em>, as roupas que não entram, a sensação de fracasso.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">05:15</span>
+      <div class="s-body">
+        <span class="s-tag t-sol">Solução</span>
+        <p class="s-text">Depois de estudar os hábitos de pessoas que emagrecem de verdade, desenvolvemos um método baseado em <em>20 pilares científicos</em> — acessível para qualquer pessoa, sem academia ou passar fome.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">07:30</span>
+      <div class="s-body">
+        <span class="s-tag t-proof">Prova Social</span>
+        <p class="s-text">Mais de <em>47.000 pessoas</em> já usaram esse guia. A Mariana perdeu 18kg em 3 meses. O Roberto eliminou a barriga em 6 semanas. Sem cirurgia, sem remédio. Só método.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">09:50</span>
+      <div class="s-body">
+        <span class="s-tag t-offer">Oferta</span>
+        <p class="s-text">O Guia Completo de Emagrecimento — <em>20 capítulos + plano de 30 dias</em> — normalmente R$97. Mas hoje, apenas para quem está assistindo, você garante por apenas <em>R$27</em>. Com garantia de 7 dias.</p>
+      </div>
+    </div>
+    <div class="script-row">
+      <span class="s-time">11:30</span>
+      <div class="s-body">
+        <span class="s-tag t-offer">CTA Urgência</span>
+        <p class="s-text">Clique no botão <em>agora</em>. Não amanhã. Cada dia que passa é mais um dia longe do seu objetivo. Sua transformação começa no próximo clique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="sec-inner">
+    <span class="sec-label reveal">Você se identifica?</span>
+    <h2 class="sec-title reveal">Por que você ainda<br><em>não conseguiu</em> emagrecer?</h2>
+    <p class="sec-subtitle reveal">Não é falta de vontade. São esses bloqueios invisíveis que sabotam todos os seus esforços.</p>
+    <div class="pgrid">
+      <div class="pcard reveal"><div class="p-icon">🔄</div><h3>O maldito efeito sanfona</h3><p>Perde peso, recupera tudo de volta (e mais um pouco). O ciclo que corrói sua motivação.</p></div>
+      <div class="pcard reveal"><div class="p-icon">😤</div><h3>Dietas que duram 2 semanas</h3><p>Toda dieta parece funcionar no começo. Depois vem a fome, a vontade, a desistência.</p></div>
+      <div class="pcard reveal"><div class="p-icon">🧠</div><h3>Ansiedade e compulsão alimentar</h3><p>Stress e tédio viram desculpa pra comer. O ciclo de culpa piora tudo.</p></div>
+      <div class="pcard reveal"><div class="p-icon">⏰</div><h3>Tempo e energia zero</h3><p>Rotina corrida, trabalho, filhos. Parece impossível manter disciplina.</p></div>
+      <div class="pcard reveal"><div class="p-icon">❓</div><h3>Informação demais, resultado zero</h3><p>Cada especialista diz uma coisa diferente. Você não sabe mais no que acreditar.</p></div>
+      <div class="pcard reveal"><div class="p-icon">😴</div><h3>Metabolismo preguiçoso</h3><p>Sente que engorda só de olhar para comida? Seu metabolismo precisa de reinicialização.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section">
+  <div class="sec-inner">
+    <span class="sec-label reveal">A solução completa</span>
+    <h2 class="sec-title reveal">O único guia que você vai<br>precisar para emagrecer</h2>
+    <p class="sec-subtitle reveal">20 capítulos em 5 blocos estratégicos. Do fundamento científico ao plano de ação — tudo em um lugar só.</p>
+    <div class="showcase">
+      <div class="reveal">
+        <div class="book-cover" id="bookCover">
+          <div class="book-inner">
+            <div><span class="book-badge">eBook Completo</span></div>
+            <div>
+              <p class="book-title">Guia Completo de<br><em>Emagrecimento</em></p>
+              <p style="color:rgba(255,255,255,0.35);font-size:11px;margin-top:8px;">20 Capítulos · Plano de 30 Dias</p>
+            </div>
+            <p class="book-sub">Transformação real. Métodos comprovados. Resultados duradouros.</p>
+          </div>
+          <div class="book-leaf">🌿</div>
+          <div class="book-shine"></div>
+        </div>
+      </div>
+      <ul class="feat-list reveal">
+        <li><div class="f-icon">🔬</div><div class="f-info"><h4>Base científica real</h4><p>Cada capítulo baseado em estudos — nada de "dica de avó".</p></div></li>
+        <li><div class="f-icon">🍽️</div><div class="f-info"><h4>Cardápio + Receitas prontos</h4><p>Plano alimentar semanal e receitas rápidas incluídos.</p></div></li>
+        <li><div class="f-icon">🏠</div><div class="f-info"><h4>Exercícios só em casa</h4><p>Sem academia, sem equipamento. 30 min que queimam gordura.</p></div></li>
+        <li><div class="f-icon">🧠</div><div class="f-info"><h4>Psicologia do emagrecimento</h4><p>Técnicas para controlar ansiedade e manter disciplina.</p></div></li>
+        <li><div class="f-icon">📅</div><div class="f-info"><h4>Plano de 30 dias passo a passo</h4><p>Sabe exatamente o que fazer em cada dia. Sem improviso.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="chapters-section">
+  <div class="ch-header reveal">
+    <span class="sec-label">O que você vai aprender</span>
+    <h2 class="sec-title" style="color:var(--dark)">20 capítulos que vão<br>transformar sua vida</h2>
+  </div>
+  <div class="ch-grid">
+    <div class="ch-card reveal"><span class="ch-num">01</span><div class="ch-info"><h4>A verdade sobre emagrecimento rápido</h4><p>Mitos e verdades que vão te libertar</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">02</span><div class="ch-info"><h4>Como funciona a queima de gordura</h4><p>Entenda o corpo para resultados maiores</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">03</span><div class="ch-info"><h4>Os 10 erros que impedem o emagrecimento</h4><p>Você provavelmente comete alguns deles</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">04</span><div class="ch-info"><h4>Alimentos que aceleram o metabolismo</h4><p>Aliados poderosos da queima de gordura</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">05</span><div class="ch-info"><h4>Os piores alimentos para emagrecer</h4><p>O que eliminar da dieta hoje mesmo</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">06</span><div class="ch-info"><h4>Como controlar a fome</h4><p>Técnicas para nunca comer em excesso</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">07</span><div class="ch-info"><h4>Cardápio semanal completo</h4><p>Semana toda planejada e equilibrada</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">08</span><div class="ch-info"><h4>Receitas saudáveis e fáceis</h4><p>Gostoso, nutritivo e rápido de preparar</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">09</span><div class="ch-info"><h4>Exercícios em casa para queimar gordura</h4><p>Treinos eficazes sem sair de casa</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">10</span><div class="ch-info"><h4>Como eliminar gordura abdominal</h4><p>Estratégias específicas para a barriga</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">11</span><div class="ch-info"><h4>O poder da água no emagrecimento</h4><p>O nutriente mais subestimado de toda dieta</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">12</span><div class="ch-info"><h4>Acelerar o metabolismo naturalmente</h4><p>Hábitos que fazem o corpo gastar mais energia</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">13</span><div class="ch-info"><h4>O papel do sono no emagrecimento</h4><p>Por que dormir bem é tão importante</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">14</span><div class="ch-info"><h4>Como evitar o efeito sanfona</h4><p>Manter o peso depois de emagrecer de verdade</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">15</span><div class="ch-info"><h4>Estratégias para manter a disciplina</h4><p>Nunca mais desistir no meio do caminho</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">16</span><div class="ch-info"><h4>Controlar ansiedade e vontade de doces</h4><p>Técnicas psicológicas que funcionam</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">17</span><div class="ch-info"><h4>Planejamento alimentar semanal</h4><p>Organizar refeições para emagrecer mais rápido</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">18</span><div class="ch-info"><h4>Hábitos de quem emagrece com sucesso</h4><p>Rotinas comprovadas de quem conseguiu</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">19</span><div class="ch-info"><h4>Emagrecimento como estilo de vida</h4><p>Mudança de mentalidade para sempre</p></div></div>
+    <div class="ch-card reveal"><span class="ch-num">20</span><div class="ch-info"><h4>Plano de 30 dias para começar</h4><p>Passo a passo completo para a transformação</p></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="t-header">
+    <span class="sec-label reveal">Resultados reais</span>
+    <h2 class="sec-title reveal" style="color:var(--dark)">Mais de 47.000 pessoas<br>já <em>transformaram</em> seus corpos</h2>
+  </div>
+  <div class="t-grid">
+    <div class="t-card reveal"><div class="t-result">-14kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Tentei tantas dietas que tinha perdido a fé. Com o guia, entendi PORQUE eu sempre falhava. Em 2 meses perdi 14kg e continuo emagrecendo sem esforço absurdo."</p><div class="t-author"><div class="t-av">M</div><div><p class="t-name">Mariana Costa</p><p class="t-meta">São Paulo, SP · 34 anos</p></div></div></div>
+    <div class="t-card featured reveal"><div class="t-result">-22kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Esse guia mudou minha relação com comida. Não é só sobre emagrecer — é sobre entender seu corpo. Perdi 22kg em 4 meses. Estou me sentindo uma pessoa nova."</p><div class="t-author"><div class="t-av">A</div><div><p class="t-name">Ana Rodrigues</p><p class="t-meta">Rio de Janeiro, RJ · 28 anos</p></div></div></div>
+    <div class="t-card reveal"><div class="t-result">-8kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Homem de 52 anos, achei que jamais ia conseguir. O plano de 30 dias foi decisivo. Simples, direto e funcionou. Reduzi completamente a barriga."</p><div class="t-author"><div class="t-av">R</div><div><p class="t-name">Roberto Alves</p><p class="t-meta">Belo Horizonte, MG · 52 anos</p></div></div></div>
+    <div class="t-card reveal"><div class="t-result">-11kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Mãe de 2 filhos sem tempo pra academia. Os treinos em casa e o cardápio prático me salvaram. Em 3 meses, 11kg a menos e energia triplicada."</p><div class="t-author"><div class="t-av">C</div><div><p class="t-name">Camila Ferreira</p><p class="t-meta">Curitiba, PR · 31 anos</p></div></div></div>
+    <div class="t-card reveal"><div class="t-result">-17kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Comprei achando que era mais um produto. Fiquei surpresa com a profundidade. As técnicas de controle da ansiedade foram transformadoras."</p><div class="t-author"><div class="t-av">J</div><div><p class="t-name">Juliana Mendes</p><p class="t-meta">Fortaleza, CE · 41 anos</p></div></div></div>
+    <div class="t-card reveal"><div class="t-result">-9kg</div><div class="t-stars">★★★★★</div><p class="t-text">"Comecei só para testar. Resultado: 9kg a menos e hábitos que ficaram para sempre. Nunca mais voltei ao peso anterior."</p><div class="t-author"><div class="t-av">L</div><div><p class="t-name">Lucas Souza</p><p class="t-meta">Porto Alegre, RS · 38 anos</p></div></div></div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer-section" id="comprar">
+  <div class="offer-box reveal">
+    <h2 class="offer-title">Guia Completo de<br>Emagrecimento</h2>
+    <p class="offer-sub">Acesso imediato · PDF · Vitalício · 5 bônus incluídos</p>
+    <p class="price-old">De R$ 97,00</p>
+    <p class="price-new"><span class="price-prefix">R$</span>27</p>
+    <p class="price-note">ou 3x de R$ 9,90 sem juros</p>
+    <div class="bonuses">
+      <p class="bon-title">✦ Tudo que está incluído</p>
+      <div class="bon-item"><span class="bon-check">✓</span><span class="bon-text">eBook completo — 20 capítulos</span><span class="bon-val">R$ 47</span></div>
+      <div class="bon-item"><span class="bon-check">✓</span><span class="bon-text">Plano alimentar semanal (PDF separado)</span><span class="bon-val">R$ 19</span></div>
+      <div class="bon-item"><span class="bon-check">✓</span><span class="bon-text">Receituário com 25 receitas saudáveis</span><span class="bon-val">R$ 19</span></div>
+      <div class="bon-item"><span class="bon-check">✓</span><span class="bon-text">Plano de treinos em casa — 4 semanas</span><span class="bon-val">R$ 12</span></div>
+      <div class="bon-item"><span class="bon-check">✓</span><span class="bon-text">Checklist diário imprimível 30 dias</span><span class="bon-val">Grátis</span></div>
+    </div>
+    <a href="#" class="cta-btn" onclick="return false;">⚡ QUERO COMEÇAR AGORA — R$ 27</a>
+    <p class="cta-note">🔒 Pagamento 100% seguro · <span>Acesso imediato</span> após confirmação</p>
+    <div class="guarantee">
+      <div class="g-icon">🛡️</div>
+      <div class="g-text"><h4>Garantia incondicional de 7 dias</h4><p>Leia tudo, aplique tudo. Se não gostar, devolvemos 100% do valor. Sem perguntas, sem burocracia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-hdr">
+      <span class="sec-label reveal">Dúvidas frequentes</span>
+      <h2 class="sec-title reveal" style="color:var(--dark)">Perguntas e <em>respostas</em></h2>
+    </div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">O guia funciona para qualquer pessoa? <span class="faq-arr">+</span></div><div class="faq-a">Sim. O guia foi desenvolvido para ser acessível independente de idade, condição física ou rotina. Desde uma mãe sem tempo até um executivo com agenda cheia — o método é adaptável. Os princípios funcionam para homens e mulheres de qualquer faixa etária.</div></div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">Preciso de academia ou equipamentos? <span class="faq-arr">+</span></div><div class="faq-a">Não! Um dos capítulos mais elogiados é o de exercícios em casa, sem equipamento. Uma cadeira, o peso do seu próprio corpo e 30 minutos já são suficientes para começar a queimar gordura de forma eficiente.</div></div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">Em quanto tempo verei resultados? <span class="faq-arr">+</span></div><div class="faq-a">A maioria dos leitores relata mudanças visíveis nas primeiras 2-3 semanas: mais energia, redução do inchaço, início da perda de peso. Resultados mais expressivos aparecem entre 30 e 90 dias de aplicação consistente.</div></div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">Como recebo o material? <span class="faq-arr">+</span></div><div class="faq-a">Imediatamente após a confirmação do pagamento, você recebe um e-mail com o link para download do eBook em PDF e todos os bônus. O acesso é vitalício — você pode baixar quantas vezes quiser.</div></div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">E se eu não gostar? Como funciona a garantia? <span class="faq-arr">+</span></div><div class="faq-a">Você tem 7 dias de garantia total e incondicional. Se por qualquer motivo quiser o reembolso, basta enviar um e-mail. Devolvemos 100% do valor em até 24 horas. Sem questionamentos.</div></div>
+    <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">Funciona para quem tem restrições alimentares? <span class="faq-arr">+</span></div><div class="faq-a">Sim. O guia ensina princípios que podem ser adaptados para intolerância a lactose, glúten, vegetarianismo e outros. Sempre recomendamos consultar um profissional para condições médicas específicas.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="fc-inner">
+    <h2>Sua transformação<br>começa hoje</h2>
+    <p>47.000 pessoas já mudaram seus corpos com este método. Você será o próximo.</p>
+    <a href="#comprar" class="cta-white">Quero começar agora →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Guia Completo de Emagrecimento · Todos os direitos reservados</p>
+  <p style="margin-top:8px"><a href="#">Termos de Uso</a> · <a href="#">Política de Privacidade</a> · <a href="#">Contato</a></p>
+  <p style="margin-top:14px;font-size:11px;opacity:0.5">Este produto é um eBook digital. Resultados podem variar. Consulte um profissional de saúde antes de iniciar qualquer programa de emagrecimento.</p>
+</footer>
+
+<div class="sticky" id="sticky">
+  <p class="sticky-txt">🔥 Oferta especial — <strong style="color:var(--green-bright)">R$27</strong> somente hoje</p>
+  <a href="#comprar" class="sticky-btn">Garantir agora →</a>
+</div>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  // Sticky bar
+  const sticky = document.getElementById('sticky');
+  window.addEventListener('scroll', () => {
+    sticky.classList.toggle('show', window.scrollY > 600);
+  });
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const open = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => { a.classList.remove('open'); a.previousElementSibling.classList.remove('open'); });
+    if (!open) { ans.classList.add('open'); el.classList.add('open'); }
+  }
+
+  // Book cover 3D
+  const book = document.getElementById('bookCover');
+  if (book) {
+    book.addEventListener('mousemove', e => {
+      const r = book.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      book.style.transform = `rotateY(${x*14-8}deg) rotateX(${-y*10}deg)`;
+    });
+    book.addEventListener('mouseleave', () => { book.style.transform = 'rotateY(-8deg) rotateX(2deg)'; });
+  }
+</script>
+</body>
+</html>
